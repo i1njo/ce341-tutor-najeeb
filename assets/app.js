@@ -61,6 +61,9 @@
 
   const statusOf = (id) => S.status[id] || TOPIC[id].def;
   T.statusOf = statusOf;
+  // Lectures marked covered/current; if none are marked yet (new student), use every lecture so practice never starts empty.
+  const coveredTopics = () => { const c = TOPICS.filter((t) => t.id !== "SUP" && statusOf(t.id) !== "upcoming").map((t) => t.id); return c.length ? c : TOPICS.filter((t) => t.id !== "SUP").map((t) => t.id); };
+  T.coveredTopics = coveredTopics;
   const STATUS_LABEL = { covered: "Covered in class", current: "Current lecture", upcoming: "Upcoming" };
   T.STATUS_LABEL = STATUS_LABEL;
 
@@ -427,7 +430,7 @@
   let setup = { mode: "guided", topics: null, diff: "all", kind: "all", count: 8 };
   T.setupFor = (topic, mode) => {
     setup.mode = mode || "guided";
-    if (topic === "covered") setup.topics = TOPICS.filter((t) => t.id !== "SUP" && statusOf(t.id) !== "upcoming").map((t) => t.id);
+    if (topic === "covered") setup.topics = coveredTopics();
     else if (topic) setup.topics = [topic];
   };
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -704,7 +707,7 @@
       }
       case "setmode": setup.mode = b.dataset.mode; render(); return;
       case "toggletopic": { const t = b.dataset.topic, i = setup.topics.indexOf(t); if (i >= 0) setup.topics.splice(i, 1); else setup.topics.push(t); render(); return; }
-      case "topicset": setup.topics = b.dataset.set === "all" ? TOPICS.map((t) => t.id) : b.dataset.set === "none" ? [] : TOPICS.filter((t) => t.id !== "SUP" && statusOf(t.id) !== "upcoming").map((t) => t.id); render(); return;
+      case "topicset": setup.topics = b.dataset.set === "all" ? TOPICS.map((t) => t.id) : b.dataset.set === "none" ? [] : coveredTopics(); render(); return;
       case "setopt": setup[b.dataset.key] = b.dataset.key === "count" ? +b.dataset.val : b.dataset.val; render(); return;
       case "start": startSession(); return;
       case "sel": if (curItem().phase === "answer") { curItem().sel = b.dataset.opt; save(); render(); } return;
