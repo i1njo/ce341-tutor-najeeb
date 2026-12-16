@@ -51,6 +51,6 @@ Every numerical answer was **computed by a Python script** (not typed by hand) a
 - Progress is stored per browser and device (by design, as allowed by the handout); clearing browser data or using a private window erases it — use **Back up progress** to keep a copy.
 - “Ask the course” is keyword retrieval over the course material, not a generative AI model; it cites sources but does not compose new explanations.
 - Opening a PDF at a specific slide depends on the browser's PDF viewer (works in Chrome/Edge).
-- Lectures 8–10 and the supplementary topics were not yet covered in class at submission; they are marked *Upcoming* and can be switched in Preferences.
+- Every lecture starts as *Upcoming*, as for a new student; each user can mark lectures as Covered or Current in Preferences. Until at least one is marked, “Covered so far” practises all lectures.
 - Lecture 10, slide 31 uses r = 0.3 m for a well of 30 cm **diameter**; the tutor's question uses the verified part (a) and notes the discrepancy.
 - Course PDFs are the instructor's material for class use only and are not published publicly.
